@@ -1,4 +1,4 @@
-#rpc函数由回调方式转为Promise
+# rpc函数由回调方式转为Promise
 
 ## 使用的特性
 * node v8.0.0 新增的util.promisify函数。低于node v8.0.0，可使用第三方库。
