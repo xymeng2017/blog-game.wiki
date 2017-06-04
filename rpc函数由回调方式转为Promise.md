@@ -75,7 +75,7 @@ module.exports.afterStartAll = function(app) {
             session.push('teamId');
             next(null, result);
 
-            // Tell friends he is enter in team.
+            // Tell friends he is in team.
             const myself = await PlayerDao.getPlayer({id: session.uid});
             this.statusService.pushByUids(myself.friends, 'friendEnterTeam', {uid: session.uid, teamId: result.teamId});
         } else {
