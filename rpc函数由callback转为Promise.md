@@ -45,7 +45,7 @@ module.exports.afterStartAll = function(app) {
     // do some operations after all applications start up
 };
 ```
-由于rpc函数挂接到app.rpc下是在proxy组件的afterStart函数中进行的，因此可在afterStartup函数中将rpc函数由回调方式重定义为Promise方式，则在handler和remote中，可以且只可以用Promise方式使用rpc函数。
+由于rpc函数挂接到app.rpc下是在proxy组件的afterStart函数中进行的，因此可在afterStartup函数中将rpc函数由callback方式重定义为Promise方式，则在handler和remote中，可以且只可以用Promise方式使用rpc函数。
 在handler使用时便可以这样：
 ```js
 /**
@@ -83,3 +83,4 @@ module.exports.afterStartAll = function(app) {
         }
     }
 ```
+在如上有if语句的情形下，也可以保持代码良好的可读性。
