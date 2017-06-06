@@ -1,5 +1,5 @@
 ## 使用的特性
-* node v8.0.0 新增的util.promisify函数。低于node v8.0.0，可使用第三方库。
+* node v8.0.0 新增的util.promisify函数。低于node v8.0.0，可使用第三方库bluebird。
 * pomelo v0.8 新增的生命周期回调
 
 ## 主要原理
@@ -26,11 +26,6 @@ module.exports.beforeStartup = function(app, cb) {
 module.exports.afterStartup = function(app, cb) {
 
     // do some operations after application start up
-    app.rpc.room.teamRemote.createTeam = util.promisify(app.rpc.room.teamRemote.createTeam);
-    app.rpc.room.teamRemote.leaveTeam = util.promisify(app.rpc.room.teamRemote.leaveTeam);
-    app.rpc.room.teamRemote.kickOutMember = util.promisify(app.rpc.room.teamRemote.kickOutMember);
-    app.rpc.room.teamRemote.inviteJoinTeam = util.promisify(app.rpc.room.teamRemote.inviteJoinTeam);
-    app.rpc.room.teamRemote.joinTeam = util.promisify(app.rpc.room.teamRemote.joinTeam);
     cb();
 };
 
@@ -43,9 +38,14 @@ module.exports.beforeShutdown = function(app, cb) {
 module.exports.afterStartAll = function(app) {
 
     // do some operations after all applications start up
+    app.rpc.room.teamRemote.createTeam = util.promisify(app.rpc.room.teamRemote.createTeam);
+    app.rpc.room.teamRemote.leaveTeam = util.promisify(app.rpc.room.teamRemote.leaveTeam);
+    app.rpc.room.teamRemote.kickOutMember = util.promisify(app.rpc.room.teamRemote.kickOutMember);
+    app.rpc.room.teamRemote.inviteJoinTeam = util.promisify(app.rpc.room.teamRemote.inviteJoinTeam);
+    app.rpc.room.teamRemote.joinTeam = util.promisify(app.rpc.room.teamRemote.joinTeam);
 };
 ```
-由于rpc函数挂接到app.rpc下是在proxy组件的afterStart函数中进行的，因此可在lifecycle.js的afterStartup函数中将rpc函数由callback方式重定义为Promise方式，则在handler和remote中，可以且只可以用Promise方式使用rpc函数。
+可在lifecycle.js的afterStartAll函数中将rpc函数由callback方式重定义为Promise方式，则在handler和remote中，可以且只可以用Promise方式使用rpc函数。
 在handler使用时便可以这样：
 ```js
 /**
