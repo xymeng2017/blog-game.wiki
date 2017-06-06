@@ -3,7 +3,7 @@
 * pomelo v0.8 新增的生命周期回调。
 
 ## 主要原理
-在`app/servers/指定的服务器`目录中新建lifecycle.js，示例内容如下：
+在`app/servers/<server>`目录中新建lifecycle.js，示例内容如下：
 ```js
 /* *******************************************
  * Copyright (c) 2016-2018
