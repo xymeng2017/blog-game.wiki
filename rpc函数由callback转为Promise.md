@@ -3,7 +3,7 @@
 * pomelo v0.8 新增的生命周期回调。
 
 ## 主要原理
-在`app/servers/<server>`目录中新建lifecycle.js，示例内容如下：
+在`game-server/app/servers/<server>`目录中新建lifecycle.js，示例内容如下：
 ```js
 /* *******************************************
  * Copyright (c) 2016-2018
@@ -46,7 +46,7 @@ module.exports.afterStartAll = function(app) {
 };
 ```
 可在lifecycle.js的afterStartAll函数中将rpc函数由callback方式重定义为Promise方式，则在handler和remote中，可以且只可以用Promise方式使用rpc函数。
-在handler使用时便可以这样：
+例如，在handler使用时便可以这样：
 ```js
    /**
      * Create team.
