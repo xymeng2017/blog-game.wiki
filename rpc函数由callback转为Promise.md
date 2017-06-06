@@ -1,6 +1,6 @@
 ## 使用的特性
 * node v8.0.0 新增的util.promisify函数。低于node v8.0.0，可使用第三方库bluebird。
-* pomelo v0.8 新增的生命周期回调
+* pomelo v0.8 新增的生命周期回调。
 
 ## 主要原理
 在`app/servers/指定的服务器`目录中新建lifecycle.js，示例内容如下：
@@ -48,7 +48,7 @@ module.exports.afterStartAll = function(app) {
 可在lifecycle.js的afterStartAll函数中将rpc函数由callback方式重定义为Promise方式，则在handler和remote中，可以且只可以用Promise方式使用rpc函数。
 在handler使用时便可以这样：
 ```js
-/**
+   /**
      * Create team.
      * Type: request.
      *
@@ -67,7 +67,7 @@ module.exports.afterStartAll = function(app) {
             await this.app.rpc.room.teamRemote.leaveTeam(session, session.uid, curTeamId);
         }
 
-        const member = {name: session.get('playerName'), uid: session.uid, sid: session.frontendId};
+        const member = {name: session.get('playerName'), id: session.uid, sid: session.frontendId};
         /** @type {{code: number, teamId: number}} */
         const result = await this.app.rpc.room.teamRemote.createTeam(session, member);
         if (result.code === CODE.OK) {
@@ -77,7 +77,7 @@ module.exports.afterStartAll = function(app) {
 
             // Tell friends he is in team.
             const myself = await PlayerDao.getPlayer({id: session.uid});
-            this.statusService.pushByUids(myself.friends, 'friendEnterTeam', {uid: session.uid, teamId: result.teamId});
+            this.statusService.pushByUids(myself.friends, 'friendEnterTeam', {id: session.uid, teamId: result.teamId});
         } else {
             next(null, result);
         }
