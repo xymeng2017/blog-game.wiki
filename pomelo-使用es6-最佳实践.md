@@ -4,6 +4,8 @@
 
 个人不喜欢typescript这种不能落地的假静态语言。而babel有好几种用法（包括babel-loader、babel-node、babel-register），经过实践，发现下面这种是最好用的，可以告诉错误在哪一行、哪一个变量。
 
+截至2017年9月，es6+的常用语法中，只有ES modules（import/export）不支持了。通过各种渠道了解，包括邮件问v8搞ES modules的人，说已经随时可以用了。v8现在在开发6.2，node也已经使用6.0了，估计也就再等半年吧，node就会原生支持了。但项目不能等，因此，在支持ES modules前，暂用babel，在支持ES modules后，无需修改任何代码，直接node原生执行，这样无疑是最好的。
+
 ## 使用的工具
 
 ### [babel-preset-env](https://github.com/babel/babel-preset-env) 
