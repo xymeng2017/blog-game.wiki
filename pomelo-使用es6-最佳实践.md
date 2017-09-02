@@ -9,3 +9,23 @@
 ### [babel-preset-env](https://github.com/babel/babel-preset-env) 
 
 可以根据node版本进行build，说是支持node 8+，但是node 8.3新增的[Object扩展运算符](http://node.green/#ESNEXT-candidate--stage-3--object-rest-spread-properties)暂不支持。
+
+## 代码出错显示
+
+```js
+/root/WebstormProjects/sweets/game-server/app.js:142
+console.log(obj5.obj6);
+            ^
+
+ReferenceError: obj5 is not defined
+    at Object.<anonymous> (/root/WebstormProjects/sweets/game-server/app.js:135:13)
+    at Module._compile (module.js:573:30)
+    at loader (/root/WebstormProjects/sweets/game-server/node_modules/babel-register/lib/node.js:144:5)
+    at Object.require.extensions.(anonymous function) [as .js] (/root/WebstormProjects/sweets/game-server/node_modules/babel-register/lib/node.js:154:7)
+    at Module.load (module.js:507:32)
+    at tryModuleLoad (module.js:470:12)
+    at Function.Module._load (module.js:462:3)
+    at Module.require (module.js:517:17)
+    at require (internal/module.js:11:18)
+    at Object.<anonymous> (/root/WebstormProjects/sweets/game-server/index.js:11:1)
+```
