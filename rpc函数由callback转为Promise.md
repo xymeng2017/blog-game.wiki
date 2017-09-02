@@ -1,3 +1,6 @@
+## 背景
+pomelo rpc的callback会导致函数嵌套/回调地狱，尤其在含有分支时，由于嵌套导致无法共用相同代码。因此，将rpc的callback转为Promise将极大提高代码的可读性/可维护性。
+
 ## 使用的特性
 * node v8.0.0 新增的util.promisify函数。低于node v8.0.0，可使用第三方库bluebird。
 * pomelo v0.8 新增的生命周期回调。
