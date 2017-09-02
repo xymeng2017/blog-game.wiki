@@ -2,7 +2,7 @@
 
 使用es6+是趋势，并且使用es6+将极大提高代码的可读性/可维护性。但受限于v8和node对es6+支持还不完全，我们暂时只能被迫使用es5。当然，也可以使用es6+，但是需要通过babel或者typescript编译，其后果是代码运行出错时难以查找错误在哪一行、哪一个变量。产品上线后，快速修复错误的压力便倍增了。
 
-个人不喜欢typescript这种不能落地的假静态语言。而babel有好几种用法（包括babel-loader、babel-node、babel-register），经过实践，发现下面这种是最好用的，可以告诉错误在哪一行、哪一个变量。
+个人不喜欢typescript这种不能落地的假静态语言。而babel有好几种用法（包括babel-loader、babel-node、babel-register），经过实践，发现下面这种是最好用的，可以告诉错误是由（编译前的）哪句话产生的。
 
 截至2017年9月，es6+的常用语法中，只有ES modules（import/export）不支持了。通过各种渠道了解，包括邮件问v8搞ES modules的人，说已经随时可以用了。v8现在在开发6.2，node也已经使用v8 6.0了，估计也就再等半年吧，node就会原生支持了。但项目不能等，因此，在支持ES modules前，暂用babel，在支持ES modules后，无需修改任何代码，直接node原生执行，这样无疑是最好的。
 
