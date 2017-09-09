@@ -15,10 +15,11 @@
 ### 发布到npm中
 
 主要是熟悉npm相关命令的使用。
-npm init  初始化创建package.json
-npm adduser 登陆用户，如果用户不存在，会自动创建用户
-npm publish 发布包，如果包不存在，会自动创建包并发布成功
-npm owner ls <package_name> 查看包的拥有者
+
+* **npm init**  初始化创建package.json
+* **npm adduser** 登陆用户，如果用户不存在，会自动创建用户
+* **npm publish** 发布包，如果包不存在，会自动创建包并发布成功
+* **npm owner ls <package_name>** 查看包的拥有者
 
 使用npm时，能感受到js语言无需定义之美。
 
@@ -36,4 +37,4 @@ webpack配置中有一点特殊的就是：如果使用了UglifyJsPlugin插件�
 
 ### 未来使用
 
-未来将不用babel，什么都不用管，直接用
+未来将不用babel。webpack中不用babel，node中直接用。
