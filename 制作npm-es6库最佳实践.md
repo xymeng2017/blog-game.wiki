@@ -31,10 +31,16 @@
 
 webpack配置中有一点特殊的就是：如果使用了UglifyJsPlugin插件，需使用1.0.0-beta.2版本，该版本支持es6，而默认安装的为0.4.6版本，可能导致build错误。我当时是箭头函数（=>）出错。
 
+babel不用特殊配置。
+
 ### 在node环境中使用
 
 暂时还没用。
 
 ### 未来使用
 
-未来将不用babel。webpack中不用babel，node中直接用。
+未来将不用babel。
+
+在web中使用时，webpack将不用配置babel。
+
+在node中可直接使用。
