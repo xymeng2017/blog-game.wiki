@@ -28,6 +28,6 @@
 
 ## npm库中使用ESM
 
-## 拜拜，babel
+## 再见babel
 
 至此，前端和后端均不再需要babel系列工具。感谢babel的过渡作用。
