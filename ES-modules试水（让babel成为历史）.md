@@ -19,7 +19,7 @@
 * 不支持`as`
 * 模块中不能使用`require()`方法
 
-## browser中使用ESM
+## browser环境中使用ESM
 
 需注意如下几点：
 * 入口文件为<script type="module" src="xxxx.js">或者<script type="module">import 'xxx'</script>
