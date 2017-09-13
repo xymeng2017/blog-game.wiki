@@ -18,6 +18,7 @@
 * 只支持`export default`，不支持按名导出（Named Exports）
 * 不支持`as`
 * 模块中不能使用`require()`方法
+* 可以引用json文件`import mongodbConf from './config/mongodb.json';`
 
 ## browser环境中使用ESM
 
