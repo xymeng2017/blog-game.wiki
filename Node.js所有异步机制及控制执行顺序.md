@@ -16,7 +16,7 @@ Promise是最有前景的异步机制，结合async/await能够构建良好的�
 
 ### setTimeout系列
 
-setTimeout系列主要有setTimeout、setInterval和setImmediate
+setTimeout系列主要有setTimeout、setInterval和setImmediate。
 
 ### process.nextTick
 
