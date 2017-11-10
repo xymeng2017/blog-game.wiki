@@ -14,6 +14,51 @@
 
 对于node客户端，不使用import/export，需要webpack及uglifyjs-webpack-plugin插件，不需要babel。
 
+webpack配置如下，注意target为node，这样会将所有js打包为一个文件。如果使用一个node插件，会不打包node_modules中的内容。
+
+```
+const path = require('path');
+const webpack = require('webpack');
+const UglifyJsPlugin = require('uglifyjs-webpack-plugin');
+
+module.exports = {
+    entry: './app.js',
+    output: {
+        path: path.resolve(__dirname, './dist'),
+        publicPath: '/dist/',
+        filename: 'app.js'
+    },
+    target: 'node',
+    performance: {
+        hints: false
+    },
+    devtool: '#eval-source-map'
+};
+
+if (process.env.NODE_ENV === 'production') {
+    module.exports.devtool = '#source-map';
+    // http://vue-loader.vuejs.org/en/workflow/production.html
+    module.exports.plugins = (module.exports.plugins || []).concat([
+        new webpack.DefinePlugin({
+            'process.env': {
+                NODE_ENV: '"production"'
+            }
+        }),
+        new UglifyJsPlugin({
+            sourceMap: false,
+            uglifyOptions: {
+                compress: {
+                    warnings: false
+                }
+            }
+        }),
+        new webpack.LoaderOptionsPlugin({
+            minimize: true
+        })
+    ]);
+}
+```
+
 ## lib
 
 不使用import/export，使用module.exports
