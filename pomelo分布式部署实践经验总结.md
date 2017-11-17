@@ -17,3 +17,7 @@ ssh-copy-id -i ~/.ssh/id_rsa.pub <host>
 ### ssh远程执行命令时的环境变量
 
 当执行pomelo start时（底层是通过ssh远程执行命令），发现js脚本中输出process.env.NODE_ENV是undefined，原理不是非常清楚，所有主机均已设置NODE_ENV=production。这就要求我们必须通过app.loadConfig()来读取配置，自动选择环境，而不能通过process.env.NODE_ENV。
+
+### development和production的区别
+
+pomelo在development中可以通过ctrl+c结束所有进程，而在production不可以，因为production中进程被detach，执行ctrl+c只能结束master进程，可以用pomelo kill --force
