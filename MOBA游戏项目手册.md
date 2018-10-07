@@ -101,3 +101,7 @@ OnEnable()
 * 死亡
 * 胜利
 * 失败
+
+#### 命名
+
+* **相对位置和绝对位置** 沿用unity的localPositon与position
