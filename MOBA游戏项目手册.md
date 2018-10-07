@@ -105,4 +105,4 @@ OnEnable()
 #### 语义命名
 
 * **相对位置和绝对位置** 沿用unity的localPositon与position
-* **方向** 主要有两个单词：rotation和direction，类型是Quatertion的命名rotation，类型是Vector的命名direction。 
+* **方向与旋转** 主要有两个单词：rotation和direction，类型是Quatertion的命名rotation，类型是Vector的命名direction。 
